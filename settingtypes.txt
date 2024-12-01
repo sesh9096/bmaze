@@ -1,0 +1,15 @@
+
+#    Change the algorithm used to generate mazes
+bmaze_mazegen_algorithm (Change Algorithm for Map Generation) enum dfs dfs,kruskal
+
+#    size of maze cells, includes the width of the wall
+bmaze_cell_width (Change maze cell width) int 16 2
+
+#    thickness of maze walls, must be less than maze width
+bmaze_maze_wall_thickness (Change maze wall thickness) int 2 1
+
+#    Minimum size of buffer at world edge in both x and z, may be different than actual due to maze gen limitations
+bmaze_buffer_min (Set size of buffer at world edge) int 16 1
+
+#    thickness of maze walls, must be less than maze width
+bmaze_max_height (Change maze wall height) int 48 1
