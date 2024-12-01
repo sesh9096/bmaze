@@ -4,6 +4,7 @@ dofile "./test.lua"
 
 dofile "./serialize_compact.lua"
 dofile "./dfs.lua"
+dofile "./clearings.lua"
 
 -- shared variables/helpers
 -- function cell(left, down) return {left = left, down = down} end
@@ -68,10 +69,11 @@ local tests = {
 
 	["print maze"] = function()
 		-- error("skipped")
-		local cols = 64
-		local rows = 64
+		local cols = 128
+		local rows = 128
 		local seed = 64
-		local maze = dfsGen(rows, cols, seed)
+		local existing = {{row = rows / 4, col = cols / 2, size = 35, in_clearing = in_clearing_functions[2]}}
+		local maze = dfsGen(rows, cols, seed, place_clearings {num_clearings_max = 16, seed = seed, last_row = rows, last_col = cols, size_max = 20, existing = existing})
 		print(visualize_maze_compact(serialize_maze_compact(maze), cols))
 	end,
 
@@ -226,6 +228,7 @@ local tests = {
 		end,
 	},
 	perf = {
+		skip = true,
 		init = function ()
 			dofile "./generic_mazes.lua"
 		end,

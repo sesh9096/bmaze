@@ -7,6 +7,46 @@ function dfsGen(rows, cols, seed, clearings)
 		maze[i] = {down = true, left = true}
 	end
 	-- maze[1].prev = left
+	local empty = {}
+	-- local get_cell = function(row, col) -- unfortunately, this slows down the code considerably
+	-- 	if row < 1 or col < 1 or row > rows or col > cols then return empty end
+	-- 	return maze[(row - 1) * cols + col]
+	-- end
+
+	-- generate clearings
+	clearings = clearings or empty
+	for i = 1, #clearings do
+		local clearing = clearings[i]
+		-- print(clearing.row, clearing.col, clearing.size)
+		local size = clearing.size
+		local edges = {}
+		for row = math.max(clearing.row - size, 1), math.min(clearing.row + size + 1, rows) do
+			for col = math.max(clearing.col - size, 1), math.min(clearing.col + size + 1, cols) do
+				local cell = maze[(row - 1) * cols + col]
+				local left = col ~= 1 and maze[(row - 1) * cols + col - 1] or empty
+				local down = row ~= 1 and maze[(row - 2) * cols + col] or empty
+				if clearing:in_clearing(row,col) then
+					cell.visited = true
+					if left.visited then cell.left = false
+					else edges[#edges + 1] = {true, cell}
+					end
+					if down.visited then cell.down = false
+					else edges[#edges + 1] = {false, cell}
+					end
+				else
+					if left.visited then edges[#edges + 1] = {true, cell} end
+					if down.visited then edges[#edges + 1] = {false, cell} end
+				end
+			end
+		end
+		local opening = edges[math.random(#edges)]
+		if opening[1] then -- left case
+			-- print(opening)
+			opening[2].left = false
+		else
+			opening[2].down = false
+		end
+	end
 
 	local row, col = 1, 1
 	local order = {left, right, up, down}

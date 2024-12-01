@@ -78,10 +78,10 @@ function test_int(tests)
 	local results = new_results()
 	if skip then
 		print("Skipping tests")
-		return
+		for _,_ in pairs(tests) do results.skipped = results.skipped + 1 end
+		return results
 	end
 
-	local passed, failed, skipped = 0, 0, 0
 	init()
 	for name, run in pairs(tests) do
 		local run_type = type(run)
