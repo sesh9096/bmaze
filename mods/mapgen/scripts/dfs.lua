@@ -7,6 +7,8 @@ function dfsGen(rows, cols, seed, clearings)
 		maze[i] = {down = true, left = true}
 	end
 	-- maze[1].prev = left
+
+	local row, col = 1, 1
 	local order = {left, right, up, down}
 
 	while true do
@@ -14,37 +16,37 @@ function dfsGen(rows, cols, seed, clearings)
 		-- ::continue:: -- not supported in lua 5.1
 		-- if not maze[currentCell] then maze[currentCell] = {} end
 		local undo = true
-		local node = maze[row * cols + col + 1]
+		local node = maze[(row-1) * cols + col]
 		node.visited = true
 		shuffle(order)
 		for i = 1, #order do
-			if order[i] == left and col ~= 0 and (not maze[row * cols + col - 1 + 1].visited) then
+			if order[i] == left and col ~= 1 and (not maze[(row-1) * cols + col-1].visited) then
 				col = col - 1
-				local nnode = maze[row * cols + col + 1]
+				local nnode = maze[(row-1) * cols + col]
 				node.left = false
 				nnode.right = false
 				nnode.prev = right
 				undo = false
 				break
-			elseif order[i] == right and col ~= cols - 1 and (not maze[row * cols + col + 1 + 1].visited) then
+			elseif order[i] == right and col ~= cols and (not maze[(row-1) * cols + col+1].visited) then
 				col = col + 1
-				local nnode = maze[row * cols + col + 1]
+				local nnode = maze[(row-1) * cols + col]
 				node.right = false
 				nnode.left = false
 				nnode.prev = left
 				undo = false
 				break
-			elseif order[i] == down and row ~= 0 and (not maze[(row - 1) * cols + col + 1].visited) then
+			elseif order[i] == down and row ~= 1 and (not maze[(row-1-1) * cols + col].visited) then
 				row = row - 1
-				local nnode = maze[row * cols + col + 1]
+				local nnode = maze[(row-1) * cols + col]
 				node.down = false
 				nnode.up = false
 				nnode.prev = up
 				undo = false
 				break
-			elseif order[i] == up and row ~= rows - 1 and (not maze[(row + 1) * cols + col + 1].visited) then
+			elseif order[i] == up and row ~= rows and (not maze[(row+1-1) * cols + col].visited) then
 				row = row + 1
-				local nnode = maze[row * cols + col + 1]
+				local nnode = maze[(row-1) * cols + col]
 				node.up = false
 				nnode.down = false
 				nnode.prev = down
@@ -54,11 +56,11 @@ function dfsGen(rows, cols, seed, clearings)
 		end
 		if undo then
 			if node.prev == left then
-				if col == 0 then return maze end
+				if col == 1 then return maze end
 				col = col - 1
 			elseif node.prev == right then col = col + 1
 			elseif node.prev == down then
-				if row == 0 then return maze end
+				if row == 1 then return maze end
 				row = row - 1
 			elseif node.prev == up then row = row + 1
 			else return maze
