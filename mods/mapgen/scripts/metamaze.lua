@@ -172,15 +172,15 @@ function get_maze(settings)
 		local num = (row - 1) * self.settings.metamaze_rows + col
 		local filename = datapath .. tostring(num) .. ".bmaze"
 		-- TODO: caching
-		local features = { borders = self.metamaze:get_cell(row, col) }
+		settings.clearings.borders = self.metamaze:get_cell(row, col)
 		-- print(row, col, num, features.borders.left, features.borders.down)
 		return get_maze_compact(
 			rows,
 			cols,
-			self.settings.seed + num,
+			tonumber(string.sub(minetest.sha1(self.settings.seed .. num), 1,15), 16), -- necessary because lua's handling of numbers
 			filename,
 			dfsGen,
-			features,
+			settings.clearings,
 			(row - 1) * rows,
 			(col - 1) * cols
 		)

@@ -68,7 +68,7 @@ local tests = {
 	end,
 
 	["print maze"] = function()
-		-- error("skipped")
+		error("skipped")
 		local cols = 128
 		local rows = 128
 		local seed = 64
@@ -162,6 +162,9 @@ local tests = {
 				end,
 				get_modpath = function(modname)
 					return ".."
+				end,
+				sha1 = function(data)
+					return "421749374987329472" -- TODO: implement SHA1 or at least something random
 				end
 			}
 			dofile "./metamaze.lua"
@@ -190,6 +193,7 @@ local tests = {
 				metamaze_path = cachedir .. "metamaze.bmaze",
 				minp = nil,
 				maxp = nil,
+				clearings = {num_clearings_max = 0},
 			}
 			local maze = get_maze(settings)
 			local first_row, first_col, last_row, last_col = 1,7,20,40
@@ -212,6 +216,7 @@ local tests = {
 				metamaze_path = cachedir .. "tritest.bmaze",
 				minp = nil,
 				maxp = nil,
+				clearings = {num_clearings_max = 0},
 			}
 			local maze = get_maze(settings)
 			local row, first_col, last_col = 20,1,40

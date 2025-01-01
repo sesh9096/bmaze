@@ -9,7 +9,10 @@ bmaze_cell_width (Change maze cell width) int 16 2
 bmaze_maze_wall_thickness (Change maze wall thickness) int 2 1
 
 #    Minimum size of buffer at world edge in both x and z, may be different than actual due to maze gen limitations
-bmaze_buffer_min (Set size of buffer at world edge) int 16 1
+bmaze_buffer_min (Set size of buffer at world edge) int 16 0
 
 #    thickness of maze walls, must be less than maze width
 bmaze_max_height (Change maze wall height) int 48 1
+
+#    Maximum number of generated clearings max per submaze, none if 0
+bmaze_clearings (Maximum number of clearings per submaze) int 10 0

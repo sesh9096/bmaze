@@ -1,3 +1,6 @@
+local scriptpath = minetest and minetest.get_modpath("mapgen") .. "/scripts/" or "./"
+dofile(scriptpath .. "clearings.lua")
+
 function serialize_maze_compact(maze)
 	local s = {}
 	for j = 1, #maze, 4 do
@@ -71,10 +74,31 @@ function get_maze_compact(rows, cols, seed, filename, generator_function, cleari
 		assert(#data == math.ceil((rows * cols) / 4), filename .. " corrupted, exiting")
 	else
 		-- TODO: add clearings
+		local adjusted_clearings = {
+			last_row = rows,
+			last_col = cols,
+			seed = seed,
+		}
+		for i, clearing in ipairs(clearings) do
+			local adjusted_row, adjusted_col = clearing.row - offset_rows, clearing.col - offset_cols
+			if adjusted_row >= 1 and adjusted_col >= 1 and adjusted_row <= rows and adjusted_col <= cols then
+				-- for k,v in pairs(clearing) do print(k,v) end
+				adjusted_clearings[#adjusted_clearings + 1] = {
+					row = adjusted_row,
+					col = adjusted_col,
+					size = clearing.size,
+					in_clearing = type(clearing.in_clearing) == "function" and clearing.in_clearing or in_clearing_functions[clearing.in_clearing],
+				}
+			end
+		end
+		for k, v in pairs(clearings) do
+			if type(k) ~= "number" then
+				adjusted_clearings[k] = v
+			end
+		end
+		clearings = place_clearings(adjusted_clearings)
 		local maze = generator_function(rows, cols, seed, clearings)
-		-- TODO: add outer walls
 		local cell = clearings.borders
-		clearings.borders = nil
 		math.randomseed(seed)
 		if cell then
 			if not cell.left then
